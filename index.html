@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TechStore — интернет-магазин электроники и техники. Смартфоны, ноутбуки, наушники и аксессуары.">
+  <meta name="theme-color" content="#101828">
+  <title>TechStore — электроника и техника</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/config.js" defer></script>
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <div class="announcement">
+    <p>Бесплатная доставка при заказе от 30 000 ₸</p>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#home" aria-label="TechStore — на главную">
+        <span class="logo-mark" aria-hidden="true">T</span>
+        <span>tech<span class="logo-accent">store</span></span>
+      </a>
+
+      <button class="icon-button menu-toggle" id="menuToggle" type="button"
+              aria-label="Открыть меню" aria-expanded="false" aria-controls="mainNav">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Основная навигация">
+        <a href="#home">Главная</a>
+        <a href="#catalog">Каталог</a>
+        <a href="#advantages">Преимущества</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="header-actions">
+        <label class="search-box" for="searchInput">
+          <span class="visually-hidden">Поиск товаров</span>
+          <span aria-hidden="true">⌕</span>
+          <input id="searchInput" type="search" placeholder="Найти товар...">
+        </label>
+        <button class="cart-button" id="openCart" type="button" aria-label="Открыть корзину">
+          <span class="cart-icon" aria-hidden="true">🛒</span>
+          <span class="cart-label">Корзина</span>
+          <span class="cart-count" id="cartCount" aria-live="polite">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-content">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="eyebrow-dot"></span> ТЕХНОЛОГИИ ДЛЯ ЖИЗНИ</span>
+          <h1>Техника, которая<br>делает <span>больше.</span></h1>
+          <p>Откройте для себя современные устройства для работы, учёбы и отдыха. Выбирайте технологии с удовольствием.</p>
+          <a class="primary-button" href="#catalog">Перейти в каталог <span aria-hidden="true">→</span></a>
+          <div class="hero-note"><span aria-hidden="true">✦</span> Только проверенная техника и гарантия качества.</div>
+          <div class="hero-note"><span aria-hidden="true">✦</span> Исключительно оригинальная техника с официальной гарантией.</div>
+          <div class="hero-note"><span aria-hidden="true">✦</span> Выбор профессионалов: проверено временем.</div>
+        </div>
+        <div class="hero-art" aria-label="Иллюстрация современной электроники">
+          <div class="hero-orbit orbit-one"></div>
+          <div class="hero-orbit orbit-two"></div>
+          <div class="hero-glow"></div>
+          <div class="hero-device phone-device"><span></span><i></i></div>
+          <div class="hero-device laptop-device"><div class="laptop-screen"><b>TS</b></div><div class="laptop-base"></div></div>
+          <div class="hero-device earbud-device"><span></span><span></span></div>
+          <div class="floating-tag tag-top">NEW COLLECTION</div>
+          <div class="floating-tag tag-bottom">SMART CHOICE <b>✦</b></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="catalog-section section" id="catalog">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">НАШ АССОРТИМЕНТ</span>
+            <h2>Популярные товары</h2>
+            <p>Подберите устройство под свои задачи</p>
+          </div>
+
+        </div>
+
+        <div class="catalog-toolbar">
+          <div class="category-filters" role="group" aria-label="Фильтр по категориям">
+            <button class="filter-button active" type="button" data-category="all">Все товары</button>
+            <button class="filter-button" type="button" data-category="smartphones">Смартфоны</button>
+            <button class="filter-button" type="button" data-category="computers">Ноутбуки</button>
+            <button class="filter-button" type="button" data-category="audio">Аудио</button>
+            <button class="filter-button" type="button" data-category="accessories">Аксессуары</button>
+          </div>
+          
+          <div class="toolbar-bottom">
+            <span class="product-total" id="productTotal">4 товара</span>
+            <label class="sort-control">Сортировка:
+              <select id="sortSelect" aria-label="Сортировка товаров">
+                <option value="default">По умолчанию</option>
+                <option value="price-asc">Сначала дешевле</option>
+                <option value="price-desc">Сначала дороже</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="product-grid" id="productGrid" aria-live="polite">
+          <!-- Карточки товаров создаются с помощью JavaScript -->
+        </div>
+        <p class="empty-message" id="emptyMessage" hidden>По вашему запросу товары не найдены.</p>
+      </div>
+    </section>
+
+    <section class="advantages-section section" id="advantages">
+      <div class="container">
+        <div class="section-heading centered-heading">
+          <div>
+            <span class="eyebrow">ПОЧЕМУ TECHSTORE</span>
+            <h2>Покупать просто и удобно</h2>
+            <p>Заботимся о вашем комфорте на каждом этапе</p>
+          </div>
+        </div>
+        <div class="advantages-grid">
+          <article class="advantage-card">
+            <span class="advantage-icon" aria-hidden="true">🚚</span>
+            <h3>Быстрая доставка</h3>
+            <p>Оперативно доставляем заказы по городу и регионам.</p>
+          </article>
+          <article class="advantage-card">
+            <span class="advantage-icon" aria-hidden="true">🛡️</span>
+            <h3>Гарантия качества</h3>
+            <p>Только оригинальные товары с гарантией производителя.</p>
+          </article>
+          <article class="advantage-card">
+            <span class="advantage-icon" aria-hidden="true">💬</span>
+            <h3>Поддержка клиентов</h3>
+            <p>Помогаем с выбором и отвечаем на ваши вопросы.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="newsletter-section">
+      <div class="container newsletter-inner">
+        <div>
+          <span class="eyebrow">БУДЬТЕ В КУРСЕ</span>
+          <h2>Новости и специальные предложения</h2>
+          <p>Оставьте почту, чтобы узнавать о новинках первыми.</p>
+        </div>
+        <form class="newsletter-form" id="newsletterForm" novalidate>
+          <label class="visually-hidden" for="newsletterEmail">Электронная почта</label>
+          <input id="newsletterEmail" name="email" type="email" placeholder="Ваш e-mail" required>
+          <button class="primary-button" type="submit">Подписаться</button>
+          <small class="form-message" id="newsletterMessage" aria-live="polite"></small>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contacts">
+    <div class="container footer-main">
+      <div class="footer-brand">
+        <a class="logo logo-light" href="#home">
+          <span class="logo-mark" aria-hidden="true">T</span>
+          <span>tech<span class="logo-accent">store</span></span>
+        </a>
+        <p>Современная электроника для яркой и удобной жизни.</p>
+      </div>
+      <div class="footer-column">
+        <h3>Покупателям</h3>
+        <a href="#catalog">Каталог товаров</a>
+        <a href="#advantages">Доставка и оплата</a>
+        <a href="#advantages">Гарантия</a>
+      </div>
+      <div class="footer-column">
+        <h3>Контакты</h3>
+        <a href="tel:+77000000000">+7 (700) 000-00-00</a>
+        <a href="mailto:info@techstore.kz">info@techstore.kz</a>
+        <span>Ежедневно, 09:00–20:00</span>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 TechStore. Учебный проект.</span>
+      <a href="#home">Наверх ↑</a>
+    </div>
+  </footer>
+
+  <dialog class="modal" id="cartDialog" aria-labelledby="cartTitle">
+    <div class="modal-header">
+      <div><span class="eyebrow">ВАШ ВЫБОР</span><h2 id="cartTitle">Корзина</h2></div>
+      <button class="close-button" type="button" data-close="cartDialog" aria-label="Закрыть">×</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <div class="cart-total"><span>Итого</span><strong id="cartTotal">0 ₸</strong></div>
+      <button class="primary-button full-button" id="checkoutButton" type="button">Оформить заказ</button>
+      <button class="text-button" id="continueShopping" type="button">Продолжить покупки</button>
+    </div>
+  </dialog>
+
+  <dialog class="modal checkout-modal" id="checkoutDialog" aria-labelledby="checkoutTitle">
+    <div class="modal-header">
+      <div><span class="eyebrow">ПОСЛЕДНИЙ ШАГ</span><h2 id="checkoutTitle">Оформление заказа</h2></div>
+      <button class="close-button" type="button" data-close="checkoutDialog" aria-label="Закрыть">×</button>
+    </div>
+    <form id="checkoutForm" class="checkout-form" novalidate>
+      <div class="field-group">
+        <label for="customerName">Ваше имя</label>
+        <input id="customerName" name="name" type="text" placeholder="Например, Алексей" autocomplete="name" required minlength="2">
+        <small class="field-error" id="nameError"></small>
+      </div>
+      <div class="field-group">
+        <label for="customerPhone">Номер телефона</label>
+        <input id="customerPhone" name="phone" type="tel" placeholder="+7 (___) ___-__-__" autocomplete="tel" required>
+        <small class="field-error" id="phoneError"></small>
+      </div>
+      <div class="field-group">
+        <label for="customerEmail">Электронная почта</label>
+        <input id="customerEmail" name="email" type="email" placeholder="name@example.com" autocomplete="email" required>
+        <small class="field-error" id="emailError"></small>
+      </div>
+      <div class="field-group">
+        <label for="customerAddress">Адрес доставки</label>
+        <input id="customerAddress" name="address" type="text" placeholder="Город, улица, дом" required minlength="5">
+        <small class="field-error" id="addressError"></small>
+      </div>
+      <label class="agreement">
+        <input id="agreement" name="agreement" type="checkbox" required>
+        <span>Я согласен(на) на обработку персональных данных</span>
+      </label>
+      <small class="field-error" id="agreementError"></small>
+      <button class="primary-button full-button" type="submit">Подтвердить заказ</button>
+      <p class="form-footnote">Безопасная передача данных.</p>
+    </form>
+    <div class="success-message" id="orderSuccess" hidden>
+      <span class="success-icon" aria-hidden="true">✓</span>
+      <h3>Заказ оформлен!</h3>
+      <p>Спасибо за покупку. Это демонстрация работы формы интернет-магазина.</p>
+      <button class="primary-button" id="finishOrder" type="button">Продолжить</button>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

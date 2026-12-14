@@ -1,0 +1,222 @@
+{
+  "products": [
+    {
+      "id": "1",
+      "name": "Смартфон Nova X",
+      "category": "smartphones",
+      "categoryName": "Смартфоны",
+      "price": 189990,
+      "image": "images/smartphone.svg",
+      "badge": "Хит продаж"
+    },
+    {
+      "id": "2",
+      "name": "Ноутбук ProBook 14",
+      "category": "computers",
+      "categoryName": "Ноутбуки",
+      "price": 429990,
+      "image": "images/laptop.svg",
+      "badge": "Новинка"
+    },
+    {
+      "id": "3",
+      "name": "Наушники Sound Pro",
+      "category": "audio",
+      "categoryName": "Аудио",
+      "price": 54990,
+      "image": "images/headphones.svg",
+      "badge": "Популярное"
+    },
+    {
+      "id": "4",
+      "name": "Умные часы FitTime",
+      "category": "accessories",
+      "categoryName": "Аксессуары",
+      "price": 39990,
+      "image": "images/smartwatch.svg",
+      "badge": "−15%"
+    },
+    {
+      "id": "5",
+      "name": "Смартфон Nova Lite",
+      "category": "smartphones",
+      "categoryName": "Смартфоны",
+      "price": 99990,
+      "image": "images/smartphone.svg",
+      "badge": "Выгодно"
+    },
+    {
+      "id": "6",
+      "name": "Ноутбук AirBook 13",
+      "category": "computers",
+      "categoryName": "Ноутбуки",
+      "price": 359990,
+      "image": "images/laptop.svg",
+      "badge": "Лёгкий"
+    },
+    {
+      "id": "7",
+      "name": "Колонка BoomBox",
+      "category": "audio",
+      "categoryName": "Аудио",
+      "price": 24990,
+      "image": "images/speaker.svg",
+      "badge": "Новинка"
+    },
+    {
+      "id": "8",
+      "name": "Клавиатура KeyMaster",
+      "category": "accessories",
+      "categoryName": "Аксессуары",
+      "price": 29990,
+      "image": "images/keyboard.svg",
+      "badge": "Популярное"
+    },
+    {
+      "id": "9",
+      "name": "Power Bank 20000",
+      "category": "accessories",
+      "categoryName": "Аксессуары",
+      "price": 14990,
+      "image": "images/powerbank.svg",
+      "badge": "Хит продаж"
+    }
+  ],
+  "orders": [
+    {
+      "id": "ord-0001",
+      "customerName": "Алексей Иванов",
+      "phone": "+77011234567",
+      "email": "alexey@example.com",
+      "address": "Усть-Каменогорск, ул. Мира, 10",
+      "items": [
+        {
+          "id": "1",
+          "name": "Смартфон Nova X",
+          "category": "smartphones",
+          "categoryName": "Смартфоны",
+          "price": 189990,
+          "image": "images/smartphone.svg",
+          "badge": "Хит продаж",
+          "quantity": 1
+        },
+        {
+          "id": "3",
+          "name": "Наушники Sound Pro",
+          "category": "audio",
+          "categoryName": "Аудио",
+          "price": 54990,
+          "image": "images/headphones.svg",
+          "badge": "Популярное",
+          "quantity": 1
+        }
+      ],
+      "total": 244980,
+      "date": "2026-12-10T09:15:00.000Z"
+    },
+    {
+      "id": "ord-0002",
+      "customerName": "Мария Петрова",
+      "phone": "+77029876543",
+      "email": "maria@example.com",
+      "address": "Алматы, пр. Абая, 25",
+      "items": [
+        {
+          "id": "2",
+          "name": "Ноутбук ProBook 14",
+          "category": "computers",
+          "categoryName": "Ноутбуки",
+          "price": 429990,
+          "image": "images/laptop.svg",
+          "badge": "Новинка",
+          "quantity": 1
+        }
+      ],
+      "total": 429990,
+      "date": "2026-12-10T12:40:00.000Z"
+    },
+    {
+      "id": "ord-0003",
+      "customerName": "Дмитрий Ким",
+      "phone": "+77471112233",
+      "email": "dima@example.com",
+      "address": "Астана, ул. Кенесары, 7",
+      "items": [
+        {
+          "id": "4",
+          "name": "Умные часы FitTime",
+          "category": "accessories",
+          "categoryName": "Аксессуары",
+          "price": 39990,
+          "image": "images/smartwatch.svg",
+          "badge": "−15%",
+          "quantity": 2
+        },
+        {
+          "id": "9",
+          "name": "Power Bank 20000",
+          "category": "accessories",
+          "categoryName": "Аксессуары",
+          "price": 14990,
+          "image": "images/powerbank.svg",
+          "badge": "Хит продаж",
+          "quantity": 1
+        }
+      ],
+      "total": 94970,
+      "date": "2026-12-11T08:05:00.000Z"
+    },
+    {
+      "id": "ord-0004",
+      "customerName": "Айгерим Сейтова",
+      "phone": "+77055556677",
+      "email": "aigerim@example.com",
+      "address": "Семей, ул. Абая, 41",
+      "items": [
+        {
+          "id": "7",
+          "name": "Колонка BoomBox",
+          "category": "audio",
+          "categoryName": "Аудио",
+          "price": 24990,
+          "image": "images/speaker.svg",
+          "badge": "Новинка",
+          "quantity": 1
+        },
+        {
+          "id": "8",
+          "name": "Клавиатура KeyMaster",
+          "category": "accessories",
+          "categoryName": "Аксессуары",
+          "price": 29990,
+          "image": "images/keyboard.svg",
+          "badge": "Популярное",
+          "quantity": 1
+        }
+      ],
+      "total": 54980,
+      "date": "2026-12-11T16:20:00.000Z"
+    },
+    {
+      "id": "ord-0005",
+      "customerName": "Сергей Орлов",
+      "phone": "+77781234500",
+      "email": "sergey@example.com",
+      "address": "Өскемен, ул. Протозанова, 3",
+      "items": [
+        {
+          "id": "5",
+          "name": "Смартфон Nova Lite",
+          "category": "smartphones",
+          "categoryName": "Смартфоны",
+          "price": 99990,
+          "image": "images/smartphone.svg",
+          "badge": "Выгодно",
+          "quantity": 2
+        }
+      ],
+      "total": 199980,
+      "date": "2026-12-12T10:00:00.000Z"
+    }
+  ]
+}
