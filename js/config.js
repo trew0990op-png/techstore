@@ -1,5 +1,6 @@
-// Адрес бэкенда. После деплоя API замените на адрес сервера, например:
-// "https://techstore-api.onrender.com"
+// Адрес бэкенда: локально — свой сервер, на хостинге — Render
+const isLocal = ["localhost", "127.0.0.1"].includes(window.location.hostname);
+
 window.APP_CONFIG = {
-  API_URL: "https://techstore-yqel.onrender.com"
+  API_URL: isLocal ? "http://localhost:3000" : "https://techstore-yqel.onrender.com"
 };

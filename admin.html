@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>TechStore — панель администратора</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <script src="js/config.js" defer></script>
+  <script src="js/admin.js" defer></script>
+</head>
+<body class="admin">
+  <header class="admin-header">
+    <div class="container admin-bar">
+      <a class="logo logo-light" href="index.html" aria-label="TechStore — в магазин">
+        <span class="logo-mark" aria-hidden="true">T</span>
+        <span>tech<span class="logo-accent">store</span></span>
+      </a>
+      <span class="admin-title">Панель администратора</span>
+      <button class="admin-logout" id="logoutButton" type="button" hidden>Выйти</button>
+    </div>
+  </header>
+
+  <main class="container admin-main">
+    <section class="admin-card admin-login" id="loginSection">
+      <h1>Вход</h1>
+      <form id="loginForm" novalidate>
+        <div class="field-group">
+          <label for="adminKey">Ключ администратора</label>
+          <input id="adminKey" type="password" autocomplete="current-password" required>
+          <small class="field-error" id="loginError"></small>
+        </div>
+        <button class="primary-button" type="submit">Войти</button>
+      </form>
+    </section>
+
+    <div class="loader" id="adminLoader" role="status" hidden>
+      <span class="spinner"></span>
+      <p>Загрузка данных…<br><small>Если сервер «спал», это может занять до минуты.</small></p>
+    </div>
+
+    <div id="dashboard" hidden>
+      <section class="admin-stats" aria-label="Сводка">
+        <div class="admin-stat"><span>Заказов</span><strong id="statOrders">0</strong></div>
+        <div class="admin-stat"><span>Сумма заказов</span><strong id="statRevenue">0 ₸</strong></div>
+        <div class="admin-stat"><span>Товаров в каталоге</span><strong id="statProducts">0</strong></div>
+      </section>
+
+      <section class="admin-card" aria-labelledby="ordersTitle">
+        <h2 id="ordersTitle">Оформленные заказы</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Дата</th><th>Покупатель</th><th>Контакты</th><th>Адрес</th><th>Товары</th><th>Сумма</th><th></th></tr></thead>
+            <tbody id="ordersBody"></tbody>
+          </table>
+        </div>
+        <p class="admin-empty" id="ordersEmpty" hidden>Заказов пока нет.</p>
+      </section>
+
+      <section class="admin-card" aria-labelledby="addTitle">
+        <h2 id="addTitle">Добавить товар</h2>
+        <form id="productForm" novalidate>
+          <div class="admin-grid">
+            <div class="field-group"><label for="pName">Название</label><input id="pName" type="text" maxlength="100" placeholder="Например, Планшет TabLite" required></div>
+            <div class="field-group"><label for="pCategory">Категория</label>
+              <select id="pCategory">
+                <option value="smartphones">Смартфоны</option>
+                <option value="computers">Ноутбуки</option>
+                <option value="audio">Аудио</option>
+                <option value="accessories">Аксессуары</option>
+              </select></div>
+            <div class="field-group"><label for="pPrice">Цена, ₸</label><input id="pPrice" type="number" min="1" step="1" inputmode="numeric" required></div>
+            <div class="field-group"><label for="pBadge">Метка</label><input id="pBadge" type="text" maxlength="20" placeholder="Новинка"></div>
+            <div class="field-group"><label for="pImage">Изображение</label>
+              <select id="pImage">
+                <option value="images/smartphone.svg">Смартфон</option>
+                <option value="images/laptop.svg">Ноутбук</option>
+                <option value="images/headphones.svg">Наушники</option>
+                <option value="images/smartwatch.svg">Умные часы</option>
+                <option value="images/speaker.svg">Колонка</option>
+                <option value="images/keyboard.svg">Клавиатура</option>
+                <option value="images/powerbank.svg">Power Bank</option>
+              </select></div>
+          </div>
+          <small class="field-error" id="productError"></small>
+          <button class="primary-button" id="productSubmit" type="submit">Добавить товар</button>
+        </form>
+      </section>
+
+      <section class="admin-card" aria-labelledby="productsTitle">
+        <h2 id="productsTitle">Каталог</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>Название</th><th>Категория</th><th>Цена</th><th>Метка</th><th></th></tr></thead>
+            <tbody id="productsBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

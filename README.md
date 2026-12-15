@@ -2,15 +2,19 @@
 
 Учебный проект (лабораторные работы №3 и №4): клиентская часть на HTML/CSS/JS и REST API на Node.js (Express).
 
-**Демо:** https://techstore-kz.netlify.app 
+**Демо:** https://techstore-kz.netlify.app  
 **API:** https://techstore-yqel.onrender.com
+
 ## Структура
 
 ```
 index.html        — страница магазина (семантическая вёрстка)
+admin.html        — панель администратора (заказы, добавление товаров)
 css/style.css     — стили (адаптив desktop/mobile)
 js/config.js      — адрес API
 js/script.js      — логика: fetch, корзина, форма, лоадер, уведомления
+js/admin.js       — логика панели администратора
+css/admin.css     — стили панели администратора
 images/           — SVG-изображения товаров
 server/
   server.js       — Express REST API
@@ -33,20 +37,26 @@ server/
 |---|---|---|
 | GET | `/products` | список товаров |
 | GET | `/products/:id` | товар по ID |
-| POST | `/products` | создать товар |
-| DELETE | `/products/:id` | удалить товар |
-| GET | `/orders` | список заказов |
-| GET | `/orders/:id` | заказ по ID |
+| POST | `/products` | создать товар (админ) |
+| DELETE | `/products/:id` | удалить товар (админ) |
+| GET | `/orders` | список заказов (админ) |
+| GET | `/orders/:id` | заказ по ID (админ) |
 | POST | `/orders` | создать заказ (данные валидируются, сумма считается на сервере) |
-| DELETE | `/orders/:id` | удалить заказ |
+| DELETE | `/orders/:id` | удалить заказ (админ) |
+
+Строки с пометкой «админ» требуют заголовок `x-admin-key` со значением `ADMIN_KEY` из `.env`; без него сервер отвечает 401.
 
 Ошибки возвращаются в виде `{ "error": "текст" }` с кодами 400 / 404 / 500.
+
+## Панель администратора
+
+Страница `/admin.html` (в меню магазина ссылки на неё нет). После ввода ключа администратора доступны: список всех заказов с суммой и удалением, форма добавления товара, удаление товаров из каталога. Ключ хранится только в `.env` на сервере (на Render — в Environment как `ADMIN_KEY`) и в коде сайта не используется.
 
 ## Запуск локально
 
 ```bash
 cd server
-cp .env.example .env
+cp .env.example .env   # задайте ADMIN_KEY
 npm install
 npm start            # http://localhost:3000
 ```
