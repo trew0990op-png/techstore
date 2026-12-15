@@ -2,9 +2,8 @@
 
 Учебный проект (лабораторные работы №3 и №4): клиентская часть на HTML/CSS/JS и REST API на Node.js (Express).
 
-**Демо:** https://ВАШ-САЙТ.netlify.app  
-**API:** https://ВАШ-API.onrender.com
-
+**Демо:** https://techstore-kz.netlify.app 
+**API:** https://techstore-yqel.onrender.com
 ## Структура
 
 ```
@@ -56,7 +55,7 @@ npm start            # http://localhost:3000
 
 ## Деплой
 
-1. **API → Render.com:** New → Web Service → репозиторий, Root Directory `server`, Build `npm install`, Start `npm start`. В Environment задать `CORS_ORIGIN=https://ВАШ-САЙТ.netlify.app`.
+1. **API → Render.com:** New → Web Service → репозиторий, Root Directory `server`, Build `npm install`, Start `npm start`. В Environment задать `CORS_ORIGIN=https://techstore-kz.netlify.app`.
 2. В `js/config.js` указать адрес API с Render.
 3. **Сайт → Netlify / GitHub Pages / Vercel:** публикуется корень репозитория (без сборки).
 
