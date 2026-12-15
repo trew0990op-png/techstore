@@ -3,7 +3,7 @@
 Учебный проект (лабораторные работы №3 и №4): клиентская часть на HTML/CSS/JS и REST API на Node.js (Express).
 
 **Демо:** https://techstore-kz.netlify.app  
-**Админ:** https://techstore-kz.netlify.app/admin.html
+**Админ:** https://techstore-kz.netlify.app/admin.html  
 **API:** https://techstore-yqel.onrender.com
 
 ## Структура
