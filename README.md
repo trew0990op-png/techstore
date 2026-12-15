@@ -11,7 +11,7 @@
 index.html        — страница магазина (семантическая вёрстка)
 admin.html        — панель администратора (заказы, добавление товаров)
 css/style.css     — стили (адаптив desktop/mobile)
-js/config.js      — адрес API
+js/config.js      — адрес API (локально localhost:3000, на хостинге — Render)
 js/script.js      — логика: fetch, корзина, форма, лоадер, уведомления
 js/admin.js       — логика панели администратора
 css/admin.css     — стили панели администратора
@@ -19,7 +19,7 @@ images/           — SVG-изображения товаров
 server/
   server.js       — Express REST API
   db.json         — «база данных» (9 товаров, 5 заказов)
-  .env.example    — шаблон настроек (PORT, CORS_ORIGIN, DB_FILE)
+  .env.example    — шаблон настроек (PORT, CORS_ORIGIN, DB_FILE, ADMIN_KEY)
   package.json
 ```
 
@@ -50,7 +50,7 @@ server/
 
 ## Панель администратора
 
-Страница `/admin.html` (в меню магазина ссылки на неё нет). После ввода ключа администратора доступны: список всех заказов с суммой и удалением, форма добавления товара, удаление товаров из каталога. Ключ хранится только в `.env` на сервере (на Render — в Environment как `ADMIN_KEY`) и в коде сайта не используется.
+Ключ задаётся в `.env` на сервере (на Render — в Environment как `ADMIN_KEY`) и в код сайта не записывается; при входе его вводят вручную, а в браузере он хранится только до закрытия вкладки.
 
 ## Запуск локально
 
@@ -65,8 +65,8 @@ npm start            # http://localhost:3000
 
 ## Деплой
 
-1. **API → Render.com:** New → Web Service → репозиторий, Root Directory `server`, Build `npm install`, Start `npm start`. В Environment задать `CORS_ORIGIN=https://techstore-kz.netlify.app`.
-2. В `js/config.js` указать адрес API с Render.
+1. **API → Render.com:** New → Web Service → репозиторий, Root Directory `server`, Build `npm install`, Start `npm start`. В Environment задать `CORS_ORIGIN=https://techstore-kz.netlify.app`. Также задать ADMIN_KEY (секретный ключ администратора).
+2. Адрес API в `js/config.js` выбирается автоматически: `localhost:3000` при локальной разработке и адрес Render на хостинге. При смене адреса сервера поправьте его в этом файле.
 3. **Сайт → Netlify / GitHub Pages / Vercel:** публикуется корень репозитория (без сборки).
 
 > Бесплатный Render «засыпает» без нагрузки — первый запрос может идти до минуты (на сайте в это время виден спиннер). Файловое хранилище на нём сбрасывается при перезапуске.
